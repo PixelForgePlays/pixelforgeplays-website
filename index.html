@@ -421,7 +421,7 @@
       <p id="live-asof"></p>
       <div class="live-lab-grid">
         <div class="live-tile">
-          <p class="live-k">Rules in the lab</p>
+          <p class="live-k">Our rules on the Board</p>
           <p id="live-rules" class="live-v"></p>
         </div>
         <div class="live-tile">
@@ -724,17 +724,30 @@
     if (allRacing && word === 'FAIL') return 'Not clearing yet';
     return word;
   }
-  // buildersActive from lab.json. Missing it hides the tile.
-  function applyBuilders(lab) {
+  // Brief 2130r2: "Builders racing" (entrants.B) and "Our rules on the Board" (ourRules) come from data/counts.json
+  // (pixel-forge scripts/pfp_counts.py), the one count every surface shows. Missing or not that shape: the builders tile
+  // is hidden and the rules tile says Not in yet. Never a count of our own.
+  function applyCounts() {
     var tile = document.getElementById('live-builders');
     var nEl = document.getElementById('live-builders-n');
-    var active = lab && has(lab.buildersActive) ? Number(lab.buildersActive) : NaN;
-    if (!isFinite(active) || active < 0) {
+    function bad(why) {
       if (tile) tile.hidden = true;
-      return;
+      rulesEl.textContent = NOT_YET;
+      if (window.console) console.error('Brief 2130r2: counts.json not read: ' + why);
     }
-    if (nEl) nEl.textContent = fmtInt(active);
-    if (tile) tile.hidden = false;
+    if (typeof fetch !== 'function') return bad('no fetch');
+    fetch('https://pixelforgeplays.github.io/pixel-forge/data/counts.json', { cache: 'no-store' })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function (c) {
+        var e = c && c.schema === 'pfp-counts/1' ? c.entrants : null;
+        var b = e ? Number(e.B) : NaN;
+        var r = c ? Number(c.ourRules) : NaN;
+        if (!isFinite(b) || b < 0 || !isFinite(r) || r < 0) throw new Error('shape');
+        rulesEl.textContent = fmtInt(r);
+        if (nEl) nEl.textContent = fmtInt(b);
+        if (tile) tile.hidden = false;
+      })
+      .catch(function (x) { bad(x && x.message ? x.message : String(x)); });
   }
   function fmtClock(iso, options) {
     var d = new Date(iso);
@@ -797,7 +810,7 @@
     var beatN = sumNum(horses, 'beatCloseN');
     var beatMoved = sumNum(horses, 'beatCloseMovedOf');
     var beatTie = sumNum(horses, 'beatCloseTieN');
-    rulesEl.textContent = fmtInt(ruleCount);
+    rulesEl.textContent = '';   // Brief 2130r2: filled by applyCounts() from data/counts.json (ourRules), the one count
     picksEl.textContent = picks === null ? NOT_YET : fmtInt(picks);
     if (beatN === null || beatMoved === null || beatMoved < 1) {
       beatEl.textContent = 'No prices moved yet';
@@ -824,7 +837,7 @@
       setLine(n5StatusEl, posted !== null && posted < 1 ? '' : chipWording(lab));
     }
     asofEl.textContent = 'As of ' + asof;
-    applyBuilders(lab);
+    applyCounts();
     return true;
   }
   function show(lab) {
