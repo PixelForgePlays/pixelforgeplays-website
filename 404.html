@@ -1,62 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-title" content="PFP">
-  <title>Page not found | Pixel Forge Plays</title>
-  <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="/styles.css">
-  <style>
-    .pfp-glow{background:radial-gradient(60% 50% at 50% 0%,rgba(139,61,255,.28),transparent 70%)}
-    .pfp-card{display:block;min-height:44px;background:#16141f;border:1px solid #27243a;border-radius:1rem;padding:1rem 1.25rem;transition:border-color .15s}
-    .pfp-card:hover{border-color:#8B3DFF}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | Pixel Forge Plays</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="PFP">
+<link rel="preload" href="/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/big-shoulders-display.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/jetbrains-mono.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
+<link rel="stylesheet" href="/pixel-forge/assets/forge/forge.css">
+<style>
+body{margin:0;background:#08070C;color:var(--forge-ink);font-family:var(--forge-body)}
+.forge-col{max-width:390px;margin:0 auto;background:var(--forge-ground);padding-bottom:30px;min-height:100vh;box-sizing:border-box}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--forge-line2)}
+.nav img{width:34px;image-rendering:pixelated;display:block}
+.nb{font-family:var(--forge-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--forge-ink);border:1px solid var(--forge-chip-line);border-radius:6px;padding:11px 13px;background:none;text-decoration:none;line-height:normal}
+.lbl{font-family:var(--forge-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--forge-link)}
+h1{font-family:var(--forge-head);font-weight:900;text-transform:uppercase;margin:8px 0 0;line-height:.92;font-size:50px}
+.pad{padding:0 18px}
+.sub{font-size:15px;line-height:1.4;color:var(--forge-soft);margin:12px 0 0}
+.cta{text-decoration:none;display:flex;justify-content:space-between;align-items:center;min-height:46px;border-radius:8px;padding:0 16px;font-weight:700;font-size:15px;border:1px solid var(--forge-chip-line);background:var(--forge-surface);color:var(--forge-ink);box-sizing:border-box;width:100%;text-align:left;font-family:var(--forge-body)}
+.cta.go{min-height:52px;font-size:17px;background:var(--forge-green);border-color:var(--forge-green);color:#0B0A10}
+.cta .ar{font-family:var(--forge-mono);color:var(--forge-green)}.cta.go .ar{color:#0B0A10}
+.cta span.l{display:flex;align-items:center;gap:10px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.cta:focus-visible,.nb:focus-visible,.nav a:focus-visible{outline:2px solid var(--forge-link);outline-offset:2px}
+</style>
 </head>
-<body class="text-white" style="background:#0B0A10">
-  <div class="pfp-glow">
-  <div class="max-w-xl mx-auto px-5 pt-10 pb-16">
-    <nav aria-label="Pixel Forge Plays sites" class="flex flex-wrap gap-x-5 gap-y-6 sm:flex-nowrap sm:gap-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400 whitespace-nowrap border-b border-zinc-800 pb-3 mb-8">
-      <a href="https://www.pixelforgeplays.com/" class="py-3 -my-3 hover:text-white">Home</a>
-      <a href="https://pixelforgeplays.github.io/pixel-forge/dashboard.html" class="py-3 -my-3 hover:text-white">Lab</a>
-      <a href="https://pixelforgeplays.github.io/pixel-forge/tonight.html" class="py-3 -my-3 hover:text-white" style="display:inline-flex;align-items:center"><svg viewBox="0 0 16 16" width="13" height="13" shape-rendering="crispEdges" aria-hidden="true" style="display:block;margin-right:5px;flex:none;image-rendering:pixelated"><rect x="6" y="1" width="1" height="1" fill="#8B3DFF"/><rect x="4" y="2" width="3" height="1" fill="#8B3DFF"/><rect x="3" y="3" width="3" height="1" fill="#8B3DFF"/><rect x="2" y="4" width="3" height="1" fill="#8B3DFF"/><rect x="1" y="5" width="4" height="1" fill="#8B3DFF"/><rect x="1" y="6" width="4" height="1" fill="#8B3DFF"/><rect x="1" y="7" width="4" height="1" fill="#8B3DFF"/><rect x="1" y="8" width="4" height="1" fill="#8B3DFF"/><rect x="1" y="9" width="5" height="1" fill="#8B3DFF"/><rect x="1" y="10" width="5" height="1" fill="#8B3DFF"/><rect x="1" y="11" width="7" height="1" fill="#8B3DFF"/><rect x="2" y="12" width="11" height="1" fill="#8B3DFF"/><rect x="3" y="13" width="9" height="1" fill="#8B3DFF"/><rect x="4" y="14" width="7" height="1" fill="#8B3DFF"/><rect x="12" y="2" width="1" height="1" fill="#30E502"/><rect x="15" y="6" width="1" height="1" fill="#30E502"/><rect x="11" y="8" width="1" height="1" fill="#30E502"/></svg>Tonight</a>
-      <a href="https://pixelforgeplays.github.io/pixel-forge/builders.html" class="py-3 -my-3 hover:text-white">The Board</a>
-      <a href="https://pixelforgeplays.github.io/pfp-tools/rules/" class="py-3 -my-3 hover:text-white">Rules</a>
-      <a href="https://pixelforgeplays.github.io/pfp-tools/" class="py-3 -my-3 hover:text-white">Tools</a>
-      <a href="https://www.pixelforgeplays.com/notes" class="py-3 -my-3 hover:text-white">Notes</a>
-      <a href="https://www.pixelforgeplays.com/standard.html" class="py-3 -my-3 hover:text-white">Standard</a>
-      <a href="https://pixelforgeplays.github.io/pfp-tools/get-graded/" class="py-3 -my-3 hover:text-white">Get graded</a>
-      <a href="/shop" class="py-3 -my-3 hover:text-white">Shop</a>
-    </nav>
-
-    <header class="text-center mt-6 mb-10">
-      <a href="/"><img src="/apple-touch-icon.png" width="96" height="96" alt="Pixel Forge Plays home" class="mx-auto rounded-2xl"></a>
-      <h1 class="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">That page is not here.</h1>
-    </header>
-
-    <section class="mb-14" aria-label="Where to go instead">
-      <div class="grid gap-3">
-        <a class="pfp-card" href="/"><span class="font-semibold">Home</span><span aria-hidden="true" style="color:#A8E008"> &rarr;</span></a>
-        <a class="pfp-card" href="https://pixelforgeplays.github.io/pixel-forge/dashboard.html"><span class="font-semibold">The Lab</span><span aria-hidden="true" style="color:#A8E008"> &rarr;</span></a>
-        <a class="pfp-card" href="https://pixelforgeplays.github.io/pixel-forge/builders.html"><span class="font-semibold">The Builders race</span><span aria-hidden="true" style="color:#A8E008"> &rarr;</span></a>
-        <a class="pfp-card" href="https://pixelforgeplays.github.io/pfp-tools/"><span class="font-semibold">Tools</span><span aria-hidden="true" style="color:#A8E008"> &rarr;</span></a>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <div class="text-center mt-10 text-sm text-zinc-500">
-      <span class="text-zinc-400">Every pick posted. Every result tracked.</span><br>
-      <span class="text-zinc-500 mt-2 inline-block">Not financial advice. Gamble responsibly. 21+ where applicable.</span><br>
-      <span class="text-zinc-500 mt-1 inline-block">If you or someone you know has a gambling problem: call 1-800-GAMBLER (1-800-426-2537) or visit <a href="https://www.ncpgambling.org" target="_blank" rel="noopener" class="text-zinc-400 hover:text-white underline underline-offset-2">ncpgambling.org</a>.</span><br>
-      <a href="/privacy.html" class="text-zinc-400 hover:text-white underline underline-offset-2 mt-2 inline-block">Privacy Policy</a> <span aria-hidden="true">&middot;</span> <a href="/terms.html" class="text-zinc-400 hover:text-white underline underline-offset-2 mt-2 inline-block">Terms</a><br>
-      <a href="https://x.com/PixelForgePlays" target="_blank" rel="noopener" class="text-zinc-400 hover:text-white underline underline-offset-2 mt-2 inline-flex items-center min-h-[44px]">@PixelForgePlays</a>
-    </div>
-
-  </div>
-  </div>
+<body>
+<main class="forge-col">
+<div class="nav"><a href="https://www.pixelforgeplays.com/"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC9UlEQVR42u3dvWoUURiA4S8qCEkIpoqlTawVW/UCLFJZCNpsE8gNhGCVSiQ3INikMIJFKgsvQGuJ/WJjlTQuhKQQDNifCc54MnNm3Hmectj86cuZ/Zg5swtLi7cCLnPNPwHiQByIA3EgDsSBOBAH4kAcIA7EgTgQB+JAHIgDcSAOxAHiQBzkuzHmP/7k5Dg5srZ22+9j5UAciANxIA6GYWFou+yr79ir+n0Pb+UAcSAOxIE4EAfiQByIA3EgDsKdYEWcTTbqX7Sz2crPOtybJUeebq/GOO7gsnIgDsSBOBAH4U6wv/ry+F5H3/nR52/+5wrMSlYOxIE4EAfiYD6mlSb7Tdpi34qVA3EgDsSBODCtXMXug1mxP2P36+rA56n16Wmxnz5dX7Fy4LSCOBAH4iDsWxmG6mTUZH6ZV9XJKG9+sXIgDsSBOBAHQ5tW8van511JyZspurtq0+89ZnkzRXdXbawciANxIA7EwdCmle6enYWVA3EgDsQB4uB/uROsu6skebtU8r6qrV0qJfe2WDkQB+JAHIgD00pfu+y34ni0TySzyx6nFcSBOBAHppUyu1RiTp+E3NZMYeVAHIgDcSAOTCt9PZ0YKwfiQByIA3EgDhAH4kAciANxEPatRP976qOzzzexcuC0gjhAHIiDGPBn2XP1mavfnTVWDsSBOBAH4iBGc22lybvxob1jL+nh6WLl2IqVA6cVxIE4EAemlejjGVzdzSaHe7PaT71s8pooeP/Y0asXyZH704Po70liVg7EgTgQB+Ig5vROsLPJRu1rzl+/TY4s7WzWftXy/sf492eUbX36lRx58+RmlHrqct7elufPLpIj7z9cLza/WDkQB+JAHIiDsMs+xri75JIrKS8PamcTKwdOK4gDcSAOTCtdOPr+Izlyt8FrhiZvNqleAVmO9ArR5N3P5Mj+7ztWDpxWEAfiQByEO8HAyoE4EAfiQByIA3EgDsSBOEAciANxIA7EgTgQB+JAHIgDcYA4EAet+QO2Q45qUbLfwgAAAABJRU5ErkJggg==" alt="Pixel Forge Plays home"></a><a class="nb" href="https://www.pixelforgeplays.com/">Menu</a></div>
+<div class="forge-art"><span class="forge-strip forge-cold"><img src="/pixel-forge/assets/forge/cold-forge.svg" width="1560" height="195" alt="A cold forge on a dark Denver street at night"></span></div>
+<div class="pad" style="margin-top:18px"><div class="lbl">404 &#183; page not found</div><h1>Wrong turn<br>on Colfax.</h1><p class="sub">Page not found. Denver&#8217;s still here, and so is the Board.</p></div>
+<nav class="pad stack" style="margin-top:18px" aria-label="Where to go instead">
+<a href="https://www.pixelforgeplays.com/pixel-forge/builders.html" class="cta go"><span class="l"><img class="forge-icon forge-px" src="/pixel-forge/assets/forge/icon-board.svg" width="16" height="16" alt="">The Board</span><span class="ar" aria-hidden="true">&#8594;</span></a>
+<a href="https://www.pixelforgeplays.com/pixel-forge/tonight.html" class="cta"><span class="l"><span class="forge-strip forge-moon"><img src="/pixel-forge/assets/forge/moon.svg" width="96" height="16" alt=""></span>Tonight&#8217;s picks</span><span class="ar" aria-hidden="true">&#8594;</span></a>
+<a href="https://www.pixelforgeplays.com/pfp-tools/get-graded/" class="cta"><span class="l">Get graded</span><span class="ar" aria-hidden="true">&#8594;</span></a>
+<a href="https://www.pixelforgeplays.com/" class="cta"><span class="l">Home</span><span class="ar" aria-hidden="true">&#8594;</span></a>
+</nav>
+</main>
 <!-- Cloudflare Web Analytics: production hosts only, so Vercel previews are not counted. -->
 <script>
 (function () {
