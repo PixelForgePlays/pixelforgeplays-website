@@ -232,6 +232,12 @@
     @keyframes pfpTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
     @media (prefers-reduced-motion:reduce){.m-track,.live .dot{animation:none!important}}
   </style>
+<!-- PFP-LEDGE-2113 BEGIN ldg-style -->
+<style>/* Brick by brick (Brief 2113): the permanent brick ledge under the page title, two courses offset like a real wall, laid course by course once per visit (sessionStorage), already laid on later pages, with reduced motion, or if storage throws. Decoration only. */.ldg{position:relative;display:block;width:100%;max-width:560px;height:12px;margin:10px 0 0;padding:0;overflow:hidden;pointer-events:none}.ldg::before,.ldg::after{content:'';position:absolute;left:0;right:0;height:6px}.ldg::before{top:0;background:linear-gradient(90deg,#B794FF 0 19px,transparent 19px) 0 0/20px 1px repeat-x,linear-gradient(90deg,rgba(139,61,255,.45) 0 19px,transparent 19px) 0 1px/20px 5px repeat-x;animation:ldg-course .9s steps(18,end) 1.1s both}.ldg::after{top:6px;background:linear-gradient(90deg,#3A3645 0 19px,transparent 19px) -10px 0/20px 6px repeat-x;animation:ldg-course .9s steps(18,end) .2s both}.ldg-laid .ldg::before,.ldg-laid .ldg::after{animation:none}@keyframes ldg-course{from{clip-path:inset(0 100% 0 0);transform:translateY(-3px)}to{clip-path:inset(0 0 0 0);transform:translateY(0)}}@media (prefers-reduced-motion:reduce){.ldg::before,.ldg::after{animation:none}}</style>
+<!-- PFP-LEDGE-2113 END ldg-style -->
+<!-- PFP-NEWYEAR-2027 BEGIN nyf-style -->
+<style>/* New Year 2027 site theme, Brick Fireworks (Brief 2113): bricks launch and burst into brick pieces behind the page title, only from 2026-12-27T15:38:00Z to 2027-01-05T07:00:00Z (the page checks the clock). Inside the title box only, so never behind a number. Three bursts under 600 px, still with reduced motion. Removed Jan 5. */.nyf{position:absolute!important;width:0;height:0;z-index:0;pointer-events:none}.nyf i{position:absolute;left:0;top:0;display:block;pointer-events:none}.nyf-t{position:relative;z-index:1}.nyf .u{width:8px;height:5px;background:currentColor;opacity:0;animation:nyf-up var(--t) ease-out var(--d) infinite}.nyf .b{width:0;height:0;opacity:0;animation:nyf-burst var(--t) ease-out var(--d) infinite}.nyf .b i{width:8px;height:5px;background:currentColor}.nyf .b i.s{width:5px;height:3px;opacity:.7}@keyframes nyf-up{0%{transform:translate(var(--x),var(--y0));opacity:0}2%{opacity:1}38%{transform:translate(var(--x),var(--y1));opacity:1}40%,100%{transform:translate(var(--x),var(--y1));opacity:0}}@keyframes nyf-burst{0%,40%{transform:translate(var(--x),var(--y1)) scale(.1);opacity:0}48%{opacity:1}80%{transform:translate(var(--x),var(--y1)) scale(var(--s));opacity:.9}100%{transform:translate(var(--x),var(--y1)) scale(calc(var(--s) * 1.1));opacity:0}}@media (max-width:599px){.nyf .k:nth-child(n+4){display:none}}@media (prefers-reduced-motion:reduce){.nyf i{animation:none!important}.nyf .u{display:none}.nyf .b{opacity:.9;transform:translate(var(--x),var(--y1)) scale(var(--s))}}.nyf-on [class|="hol"][aria-hidden="true"]{display:none!important}</style>
+<!-- PFP-NEWYEAR-2027 END nyf-style -->
 </head>
 <body>
   <header class="top">
@@ -273,6 +279,79 @@
       <div class="hol-row"><div class="hol-text">
       <p class="eyebrow">Cappers &middot; Model builders &middot; Our own rules</p>
       <h1>We grade betting picks against the closing line. <span class="ours">Ours too.</span></h1>
+      <!-- PFP-LEDGE-2113 BEGIN ldg-div -->
+      <div class="ldg" aria-hidden="true"></div><script>(function(){var d=document.documentElement;try{if(window.sessionStorage.getItem('pfp-ledge-laid')){d.classList.add('ldg-laid')}else{window.sessionStorage.setItem('pfp-ledge-laid','1')}}catch(e){d.classList.add('ldg-laid')}})();</script>
+      <!-- PFP-LEDGE-2113 END ldg-div -->
+      <!-- PFP-NEWYEAR-2027 BEGIN nyf-js -->
+<script>
+/* Brief 2113: New Year 2027 site theme, Brick Fireworks. Mounted only inside the window below, by the page's own clock,
+   so a missed revert can never leave it up. The layer sits right before the title, absolutely placed (no layout shift),
+   aria-hidden, pointer-events none; every burst stays inside the title box, behind the title text. Removed Jan 5. */
+(function () {
+    var START = Date.parse('2026-12-27T15:38:00Z'), END = Date.parse('2027-01-05T07:00:00Z'), SEL = '.hero h1';
+    var LAUNCH = [[0.22, 0.42, 1, 5.5, 0, '#8B3DFF'], [0.62, 0.34, 1, 5.5, 1.8, '#B794FF'], [0.86, 0.55, 0.8, 5.5, 3.4, '#F4F3F8'], [0.42, 0.6, 0.65, 6.5, 2.6, '#B794FF'], [0.74, 0.7, 0.6, 6, 4.4, '#8B3DFF']];
+    var lay = null, ttl = null, tm = null, wired = false;
+    function ring() {
+        var h = '', i, a;
+        for (i = 0; i < 10; i++) {
+            a = i * 36;
+            h += '<i style="transform:translate(' + Math.round(Math.cos(a * Math.PI / 180) * 34 - 4) + 'px,' + Math.round(Math.sin(a * Math.PI / 180) * 34 - 2) + 'px) rotate(' + a + 'deg)"></i>';
+            h += '<i class="s" style="transform:translate(' + Math.round(Math.cos(a * Math.PI / 180) * 19 - 2) + 'px,' + Math.round(Math.sin(a * Math.PI / 180) * 19 - 1) + 'px)"></i>';
+        }
+        return h;
+    }
+    function place() {
+        if (!lay || !ttl) return;
+        var o = lay.getBoundingClientRect(), r = ttl.getBoundingClientRect(), ks = lay.children;
+        for (var i = 0; i < ks.length && i < LAUNCH.length; i++) {
+            var L = LAUNCH[i], s = Math.max(0.2, Math.min(L[2], (r.height / 2 - 4) / 36, (r.width / 2 - 4) / 36));
+            var rad = 36 * s, x = r.left - o.left + Math.max(rad, Math.min(r.width - rad, r.width * L[0]));
+            var y1 = r.top - o.top + Math.max(rad, Math.min(r.height - rad, r.height * L[1])), y0 = r.bottom - o.top - 5;
+            var st = ks[i].style;
+            st.setProperty('--x', Math.round(x) + 'px'); st.setProperty('--y0', Math.round(y0) + 'px'); st.setProperty('--y1', Math.round(y1) + 'px'); st.setProperty('--s', s.toFixed(3));
+        }
+    }
+    function mount() {
+        if (lay) return;
+        ttl = document.querySelector(SEL);
+        if (!ttl || !ttl.parentNode) return;
+        var h = '';
+        for (var i = 0; i < LAUNCH.length; i++) {
+            var L = LAUNCH[i];
+            h += '<i class="k" style="color:' + L[5] + ';--t:' + L[3] + 's;--d:-' + L[4] + 's"><i class="u"></i><i class="b">' + ring() + '</i></i>';
+        }
+        lay = document.createElement('div');
+        lay.className = 'nyf';
+        lay.setAttribute('aria-hidden', 'true');
+        lay.innerHTML = h;
+        ttl.parentNode.insertBefore(lay, ttl);
+        ttl.classList.add('nyf-t');
+        document.documentElement.classList.add('nyf-on');
+        place();
+        if (!wired) {
+            wired = true;
+            window.addEventListener('resize', place);
+            if (window.ResizeObserver) { new ResizeObserver(place).observe(ttl); }
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+        }
+    }
+    function unmount() {
+        if (lay && lay.parentNode) lay.parentNode.removeChild(lay);
+        lay = null;
+        if (ttl) ttl.classList.remove('nyf-t');
+        document.documentElement.classList.remove('nyf-on');
+    }
+    function tick() {
+        if (tm) { clearTimeout(tm); tm = null; }
+        var now = Date.now(), wait = -1;
+        if (now >= START && now < END) { mount(); wait = END - now; }
+        else { unmount(); if (now < START) wait = START - now; }
+        if (wait >= 0 && wait < 2000000000) tm = setTimeout(tick, wait + 50);
+    }
+    tick();
+})();
+</script>
+      <!-- PFP-NEWYEAR-2027 END nyf-js -->
       <p class="hero-sentence">We check if a pick got a better price than where the line closed. That is the best sign of real skill.</p>
       <div class="big-btns">
         <div class="big-item">
