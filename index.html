@@ -30,6 +30,9 @@
   <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://pixelforgeplays.github.io">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pixel-forge/assets/forge/forge.css">
+  <link rel="stylesheet" href="/pixel-forge/assets/forge/season.css">
+  <script src="/pixel-forge/assets/forge/season.js" defer></script>
   <script>document.documentElement.className += ' js';</script>
   <style>
     /* Self-hosted brand fonts (variable, latin subset, OFL) so the first paint already has them. */
@@ -238,8 +241,45 @@
 <!-- PFP-NEWYEAR-2027 BEGIN nyf-style -->
 <style>/* New Year 2027 site theme, Brick Fireworks (Brief 2113): bricks launch and burst into brick pieces behind the page title, only from 2026-12-27T15:38:00Z to 2027-01-05T07:00:00Z (the page checks the clock). Inside the title box only, so never behind a number. Three bursts under 600 px, still with reduced motion. Removed Jan 5. */.nyf{position:absolute!important;width:0;height:0;z-index:0;pointer-events:none}.nyf i{position:absolute;left:0;top:0;display:block;pointer-events:none}.nyf-t{position:relative;z-index:1}.nyf .u{width:8px;height:5px;background:currentColor;opacity:0;animation:nyf-up var(--t) ease-out var(--d) infinite}.nyf .b{width:0;height:0;opacity:0;animation:nyf-burst var(--t) ease-out var(--d) infinite}.nyf .b i{width:8px;height:5px;background:currentColor}.nyf .b i.s{width:5px;height:3px;opacity:.7}@keyframes nyf-up{0%{transform:translate(var(--x),var(--y0));opacity:0}2%{opacity:1}38%{transform:translate(var(--x),var(--y1));opacity:1}40%,100%{transform:translate(var(--x),var(--y1));opacity:0}}@keyframes nyf-burst{0%,40%{transform:translate(var(--x),var(--y1)) scale(.1);opacity:0}48%{opacity:1}80%{transform:translate(var(--x),var(--y1)) scale(var(--s));opacity:.9}100%{transform:translate(var(--x),var(--y1)) scale(calc(var(--s) * 1.1));opacity:0}}@media (max-width:599px){.nyf .k:nth-child(n+4){display:none}}@media (prefers-reduced-motion:reduce){.nyf i{animation:none!important}.nyf .u{display:none}.nyf .b{opacity:.9;transform:translate(var(--x),var(--y1)) scale(var(--s))}}.nyf-on [class|="hol"][aria-hidden="true"]{display:none!important}</style>
 <!-- PFP-NEWYEAR-2027 END nyf-style -->
+<!-- PFP-FORGE-2131 BEGIN home-style -->
+<style>/* Forge pass wave 3B (Brief 2131): the homepage on the forge kit (/pixel-forge/assets/forge/forge.css). Palette from BRAND.md: green only means beat the close. */
+.forge .card,.forge .panel,.forge .live-tile,.forge .pfp-card,.forge .notes,.forge .merch,.forge .discord{background:var(--forge-surface);border-color:var(--forge-line)}
+.forge .notes{border-top-color:var(--forge-purple)}
+.forge .live-v{color:var(--forge-ink)}
+.forge #live-beat{color:var(--forge-green)}
+.forge .steps .k{color:var(--forge-link)}
+.forge .drop{background:var(--forge-purple);color:var(--forge-ink)}
+.forge .pfp-card .arrow{color:var(--forge-link)}
+.forge .btn-outline-green{color:var(--forge-link);border-color:var(--forge-chip-line)}
+.forge .btn-outline-green:hover{color:var(--forge-ink);border-color:var(--forge-link)}
+.forge .btn-green{background:var(--forge-purple);color:var(--forge-ink)}
+.forge .btn-green:hover{background:#7d2bf3;color:var(--forge-ink)}
+.forge .big-btn .fg-ico{display:block;flex:none;width:20px;height:20px;image-rendering:pixelated;margin-right:-2px}
+.forge .big-btn .fg-ico~.arr{margin-left:auto}
+.forge .big-btn{gap:10px;justify-content:flex-start}
+@media (max-width:640px){.js .forge .menu-btn::after,.forge details.hiw>summary::after{color:var(--forge-link)}}
+.js .menu-btn::after{color:var(--forge-link)}
+details.hiw>summary::after{color:var(--forge-link)!important}
+/* the grading line (B3): one labeled card. Illustration, not data: it never shows a pick, an entrant, odds or a number. */
+.fg-line{margin:28px 0 0;max-width:640px}
+.fg-card{position:relative;border:1px solid var(--forge-line);background:var(--forge-sky);overflow:hidden}
+.fg-box{position:relative;width:100%;aspect-ratio:96/44}
+.fg-strip{position:absolute;inset:0;display:block;overflow:hidden}
+.fg-strip>img{display:block;width:2400%;height:auto;max-width:none;image-rendering:pixelated;animation:forge-strip 19.2s steps(24) infinite}
+.fg-cap{position:absolute;left:10px;bottom:8px;font-family:var(--forge-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--forge-link);background:rgba(8,7,12,.85);padding:3px 6px;opacity:0}
+.fg-cap.fg-c0{opacity:1}
+@keyframes fg-cap1{0%{opacity:1}12.5%{opacity:0}100%{opacity:0}}
+@keyframes fg-cap2{0%{opacity:1}25%{opacity:0}100%{opacity:0}}
+.fg-c0{animation:fg-cap1 6.4s step-end 0s infinite}.fg-c1{animation:fg-cap1 6.4s step-end .8s infinite}.fg-c2{animation:fg-cap1 6.4s step-end 1.6s infinite}.fg-c3{animation:fg-cap1 6.4s step-end 2.4s infinite}.fg-c4{animation:fg-cap1 6.4s step-end 3.2s infinite}.fg-c5{animation:fg-cap2 6.4s step-end 4s infinite}.fg-c6{animation:fg-cap1 6.4s step-end 5.6s infinite}
+.fg-how{display:inline-flex;align-items:center;min-height:44px;font-family:var(--forge-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--forge-link);text-decoration:none}
+.fg-how:hover{color:var(--forge-ink)}
+@media (prefers-reduced-motion:reduce){.fg-strip>img,.fg-cap{animation:none!important}}
+/* phones: fewer words. Hidden under 641px only, still in the page and shown from 641px (listed in the Brief 2131 report). */
+@media (max-width:640px){.fg-line{margin-top:20px}.forge .big-cap{display:none}.forge .hero-rest .lede{display:none}.forge .hook p.why{display:none}}
+</style>
+<!-- PFP-FORGE-2131 END home-style -->
 </head>
-<body>
+<body class="forge">
   <header class="top">
     <div class="wrap">
       <a class="mark" href="https://www.pixelforgeplays.com/" aria-label="Pixel Forge Plays home"><img src="/holiday-f4.png" width="52" height="52" alt="PFP holiday logo" style="display:block;image-rendering:pixelated"></a>
@@ -355,11 +395,11 @@
       <p class="hero-sentence">We check if a pick got a better price than where the line closed. That is the best sign of real skill.</p>
       <div class="big-btns">
         <div class="big-item">
-          <a class="big-btn go-green" href="https://pixelforgeplays.github.io/pixel-forge/builders.html">Who's actually good<span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="big-btn go-green" href="https://pixelforgeplays.github.io/pixel-forge/builders.html"><img class="fg-ico" src="/pixel-forge/assets/forge/icon-board.svg" width="20" height="20" alt="">Who's actually good<span class="arr" aria-hidden="true">&rarr;</span></a>
           <p class="big-cap">Ranked by how much they beat the close, after 25 graded picks.</p>
         </div>
         <div class="big-item">
-          <a class="big-btn" href="https://pixelforgeplays.github.io/pfp-tools/get-graded/">Get your picks graded<span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="big-btn" href="https://pixelforgeplays.github.io/pfp-tools/get-graded/"><img class="fg-ico" src="/pixel-forge/assets/forge/icon-graded.svg" width="20" height="20" alt="">Get your picks graded<span class="arr" aria-hidden="true">&rarr;</span></a>
           <p class="big-cap">Free. Every pick, graded in public.</p>
         </div>
         <div class="big-item">
@@ -370,9 +410,17 @@
       </div><div class="hol-art"><img src="/holiday-f4.png" width="240" height="240" alt="" loading="eager"><p class="hol-cap">The lab runs through the holidays</p></div></div>
       <div class="hol-drift" aria-hidden="true"></div>
     </section>
+    <!-- PFP-FORGE-2131 BEGIN grading-line -->
+    <section class="fg-line" aria-label="How a pick gets graded">
+      <div class="fg-card" role="img" aria-label="Illustration, not a real pick: a pick is posted, the price is taken, the line moves, the line closes, the pick goes on the anvil, it is graded and it goes into the wall. It beats the close, loses to it, or ties.">
+        <div class="fg-box"><span class="fg-strip"><img src="data:image/png;base64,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" width="2304" height="44" alt=""></span><span class="fg-cap fg-c0" aria-hidden="true">Posted</span><span class="fg-cap fg-c1" aria-hidden="true">Price taken</span><span class="fg-cap fg-c2" aria-hidden="true">The line moves</span><span class="fg-cap fg-c3" aria-hidden="true">The close</span><span class="fg-cap fg-c4" aria-hidden="true">On the anvil</span><span class="fg-cap fg-c5" aria-hidden="true">Graded</span><span class="fg-cap fg-c6" aria-hidden="true">Into the wall</span></div>
+      </div>
+      <a class="fg-how" href="https://pixelforgeplays.github.io/pfp-tools/get-graded/#s2">How a pick gets graded &rarr;</a>
+    </section>
+    <!-- PFP-FORGE-2131 END grading-line -->
 
     <!-- The rest of the homepage. Closed on phones (up to 640px), open and with no summary bar from 641px. -->
-    <details class="hiw">
+    <details class="hiw" open>
       <summary>How this works</summary>
       <script>(function () { var d = document.currentScript && document.currentScript.parentNode; if (!d) return; var phone = window.matchMedia && window.matchMedia('(max-width:640px)').matches; if (!phone) d.open = true; })();</script>
     <div class="hero-rest">
