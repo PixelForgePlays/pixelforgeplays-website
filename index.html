@@ -276,6 +276,8 @@ details.hiw>summary::after{color:var(--forge-link)!important}
 @media (prefers-reduced-motion:reduce){.fg-strip>img,.fg-cap{animation:none!important}}
 /* phones: fewer words. Hidden under 641px only, still in the page and shown from 641px (listed in the Brief 2131 report). */
 @media (max-width:640px){.fg-line{margin-top:20px}.forge .big-cap{display:none}.forge .hero-rest .lede{display:none}.forge .hook p.why{display:none}}
+/* phones match the locked home preview: title, three doors, grading line. Eyebrow, sentence and the big holiday art hide under 641px only (still in the page). */
+@media (max-width:640px){.forge .hol-text>.eyebrow{display:none}.forge .hero-sentence{display:none}.forge .hol-art{display:none}}
 </style>
 <!-- PFP-FORGE-2131 END home-style -->
 </head>
@@ -420,7 +422,7 @@ details.hiw>summary::after{color:var(--forge-link)!important}
     <!-- PFP-FORGE-2131 END grading-line -->
 
     <!-- The rest of the homepage. Closed on phones (up to 640px), open and with no summary bar from 641px. -->
-    <details class="hiw" open>
+    <details class="hiw">
       <summary>How this works</summary>
       <script>(function () { var d = document.currentScript && document.currentScript.parentNode; if (!d) return; var phone = window.matchMedia && window.matchMedia('(max-width:640px)').matches; if (!phone) d.open = true; })();</script>
     <div class="hero-rest">
