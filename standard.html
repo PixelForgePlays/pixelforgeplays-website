@@ -26,8 +26,64 @@
   <meta name="twitter:image" content="https://www.pixelforgeplays.com/cards/standard.png?v=8063d75e">
   <meta name="twitter:image:alt" content="Pixel Forge Plays: Betting rules, tested in public.">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pixel-forge/assets/forge/forge.css">
+  <link rel="stylesheet" href="/pixel-forge/assets/forge/season.css">
+  <script src="/pixel-forge/assets/forge/season.js" defer></script>
+<style id="forge-2128">
+  @font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/big-shoulders-display.woff2) format('woff2')}
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2')}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/jetbrains-mono.woff2) format('woff2')}
+  /* Brief 2128: forge pass wave 2. Header loop = one pixel frame strip, stepped; reduced motion shows frame 1. */
+  @keyframes br14{0%{opacity:1}12.50%{opacity:0}100%{opacity:0}}
+  @keyframes fg-run { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+  .fg-head { background: #08070C; border-bottom: 1px solid #22202A; }
+  .fg-loop { width: 100%; max-width: 640px; margin: 0 auto; }
+  .fg-box { position: relative; width: 100%; height: 0; overflow: hidden; }
+  .fg-strip { position: absolute; left: 0; top: 0; height: 100%; max-width: none; display: block; image-rendering: pixelated; image-rendering: crisp-edges; animation-name: fg-run; animation-iteration-count: infinite; }
+  .fg-ledge { position: absolute; display: block; background-repeat: repeat-x; background-position: left top; background-size: auto 100%; image-rendering: pixelated; }
+  .fg-flint { position: absolute; display: block; overflow: hidden; }
+  .fg-flint > img { display: block; width: 1400%; height: auto; max-width: none; image-rendering: pixelated; animation: fg-run 8.4s steps(14) infinite; }
+  @media (prefers-reduced-motion: reduce) { .fg-flint > img { animation: none !important; transform: none !important; } }
+  .fg-cap { position: absolute; left: 10px; bottom: 8px; right: 10px; width: max-content; max-width: calc(100% - 20px); font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10px; line-height: 1.35; letter-spacing: .14em; text-transform: uppercase; color: #B794FF; background: rgba(8, 7, 12, .85); padding: 3px 6px; opacity: 0; }
+  .fg-cap.fg-c0 { opacity: 1; }
+  .fg-cap:empty { visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) {
+    .fg-strip { animation: none !important; transform: none !important; }
+    .fg-cap { animation: none !important; opacity: 0 !important; }
+    .fg-cap.fg-c0 { opacity: 1 !important; }
+  }
+  .fg-still .fg-strip { animation: none !important; transform: none !important; }
+  .fg-still .fg-cap { animation: none !important; opacity: 0 !important; }
+  @media (max-width: 480px) { .fg-trim { display: none; } }
+  body.forge { background: #0B0A10; color: #F4F3F8; font-family: Archivo, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body.forge .text-zinc-300 { color: #C9C7D3; }
+  body.forge .text-zinc-200 { color: #F4F3F8; }
+  body.forge .text-zinc-400 { color: #B794FF; }
+  body.forge .text-zinc-500 { color: #A3A0B0; }
+  body.forge nav.font-mono, body.forge nav.font-mono a { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+  body.forge nav.font-mono a { color: #C9C7D3; }
+  body.forge .border-zinc-800 { border-color: #2A2733; }
+  body.forge .bg-zinc-900 { background: #15131C; }
+  body.forge h1, body.forge h2 { font-family: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: .01em; }
+  body.forge h1 { font-size: 3rem; line-height: .95; }
+  body.forge h2 { line-height: 1.05; }
+  body.forge h3 { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+  body.forge a.underline:hover, body.forge a:hover { color: #D6C2FF; }
+  @media (min-width: 640px) { body.forge h1 { font-size: 4rem; } }
+  .fg-head.fg-standard { margin: 0 -24px 0; }
+  @media (min-width: 640px) { .fg-head.fg-standard { margin: 0 0 0; border: 1px solid #22202A; border-radius: 6px 6px 0 0; } }
+  .fg-plate { margin: 0 -24px 28px; padding: 12px 14px; background: #13121A; border: 1px solid #22202A; border-top: 0; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: #C9C7D3; }
+  @media (min-width: 640px) { .fg-plate { margin: 0 0 32px; border-radius: 0 0 6px 6px; } }
+  .fg-plate p { margin: 0; }
+  .fg-plate .fg-pk { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #A3A0B0; margin-bottom: 8px; }
+  .fg-plate ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+  .fg-plate li { display: flex; align-items: center; gap: 8px; min-height: 22px; }
+  .fg-plate li i { flex: 0 0 10px; height: 10px; border: 1px solid #3A3645; background: transparent; }
+  .fg-plate li.fg-pass i { background: #30E502; border-color: #30E502; }
+  .fg-plate .fg-pn { margin-top: 8px; color: #A3A0B0; }
+</style>
 </head>
-<body class="bg-zinc-950 text-white">
+<body class="bg-zinc-950 text-white forge">
   <div id="top" class="max-w-3xl mx-auto px-6 py-16">
     <nav aria-label="Pixel Forge Plays sites" class="flex flex-wrap gap-x-5 gap-y-6 sm:flex-nowrap sm:gap-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400 whitespace-nowrap border-b border-zinc-800 pb-3 mb-8">
       <a href="https://www.pixelforgeplays.com/" class="py-3 -my-3 hover:text-white">Home</a>
@@ -45,6 +101,9 @@
       &middot; <a href="https://pixelforgeplays.github.io/pixel-forge/dashboard.html#race" class="hover:text-white">The race</a>
       &middot; <a href="https://pixelforgeplays.github.io/pixel-forge/dashboard.html#receipts" class="hover:text-white">Every pick</a>
       &middot; <a href="https://pixelforgeplays.github.io/pixel-forge/how-this-started.html" class="hover:text-white">How this started</a></p>
+
+    <div class="fg-head forge-art fg-standard fg-still" aria-hidden="true"><div class="fg-loop"><div class="fg-box" style="padding-top:40.9091%"><img class="fg-strip" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAsAAAAAkCAYAAACHZYxSAAAChklEQVR42u3dsUocQRjA8e/kwEPEF9jjCAQEmxQ2gkUKu4gP4KsFWwsfQJLuCouAjYUogiEQgr6AhdhpnSC3OdZZZ2Z/v07v9or/XPG5jLOjyer6cwAAwECsSNDd0ddjEfTVF3311Rd9C+k7cgcYAIBwBxgAAOo0bnvD3ucDlRaYn512ul5fffXVV1999dVX3377tg7Ad/d/VExIX331RV999UXfyHMLxLSZxbSZKZaohb766quvvvrqq6++/bSwBxgAgLAHONxq77uFvvrqq6+++uqrr779tBgv++E/zueDjru7s5f08/XVV1999dVXX331Tdt36QH4+uqnPzES0ldffdFXX33RN63WB2Fsfvyk0gK3vy47Xa+vvvrqq6+++uqrb799/RMcAADhGDQAADAAAwBADOcYtOi4d+XfvSqlXx+Z7Q3SV1999dVXX3311TfxABwRsTbZ+K/3PT49VHl9avrqq6+++uqrr776vn3fcZC1m4v7ha9vbTciFdy39vUtvW/u66Ovvvrqq68BuFoX31///fYXbWroW/v6lt439/XRV1999dXXAAzAkg4/fPvr55Pf+6Lg+0s4BQIAAGLgp0AAUAd3zPD9xQBMduz1rbtv7etbet/c10dfffXVV18DcHWc8lB339rXt/S+ua+Pvvrqq6++7zAAdz3frvTrU9NXX3311VdfffXV9+2NJqvrz5HRE0xKs+wTS/TVV1999dVXX/R9375OgQAAIByD9oppM4tpM1MsUQt99dVXX3311Vdffftp4Q4wAACD0roHeG2yoVKk26itr7766quvvvrqq2+/fVsHYAAACI9CBgAAAzAAABiAAQDAAAwAAAZgAABI7wUXCYfXBzY0jAAAAABJRU5ErkJggg==" alt="" width="704" height="36" style="width:800%;animation-duration:9.6s;animation-timing-function:steps(8)"><div class="fg-cap fg-c0" data-fg="name" style="animation:br14 9.6s step-end infinite;animation-delay:-9.60s"></div><div class="fg-cap fg-c1" data-fg="picks" style="animation:br14 9.6s step-end infinite;animation-delay:-8.40s"></div><div class="fg-cap fg-c2" data-fg="beat" style="animation:br14 9.6s step-end infinite;animation-delay:-7.20s"></div><div class="fg-cap fg-c3" data-fg="days" style="animation:br14 9.6s step-end infinite;animation-delay:-6.00s"></div><div class="fg-cap fg-c4" data-fg="clv" style="animation:br14 9.6s step-end infinite;animation-delay:-4.80s"></div><div class="fg-cap fg-c6" data-fg="verdict" style="animation:br14 9.6s step-end infinite;animation-delay:-2.40s"></div></div></div></div>
+    <section class="fg-plate" id="fg-bar" aria-label="N2 against the bar, live" hidden><p class="fg-pk" data-fg="title"></p><ul><li data-fg-row="sample"><i></i><span data-fg="r-sample"></span></li><li data-fg-row="beat"><i></i><span data-fg="r-beat"></span></li><li data-fg-row="days"><i></i><span data-fg="r-days"></span></li><li data-fg-row="clv"><i></i><span data-fg="r-clv"></span></li></ul><p class="fg-pn" data-fg="note"></p></section>
 
     <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-6">The Standard</h1>
     <section id="summary" aria-labelledby="summary-h" class="border border-zinc-800 rounded-lg bg-zinc-900 p-5 sm:p-6 mb-8 scroll-mt-6">
@@ -483,6 +542,59 @@
     <p class="text-zinc-500 text-sm mt-4">Gamble responsibly. 21+. 1-800-GAMBLER, ncpgambling.org</p>
 
   </div>
+<script>
+/* Brief 2128: the bar plate. N2's live checks from the same file the dashboard reads (lab.json ponds[]). The header
+   art was drawn with checks 1-3 lit and check 4 dark; it animates only while the live flags match that drawing,
+   otherwise it holds its unlit first frame. No number is ever filled in when the file does not load. */
+(function () {
+  'use strict';
+  var URL = 'https://pixelforgeplays.github.io/pixel-forge/data/lab.json';
+  var ART = ['PASS', 'PASS', 'PASS', 'FAIL'];
+  function has(v) { return v !== null && v !== undefined && v !== ''; }
+  function q(k) { return document.querySelector('[data-fg="' + k + '"]'); }
+  function set(k, s) { var e = q(k); if (e) e.textContent = s; }
+  function sign(v) { var n = Number(v); return (n > 0 ? '+' : '') + n.toFixed(2); }
+  if (typeof window.fetch !== 'function') return;
+  window.fetch(URL, { credentials: 'omit', cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (lab) {
+    var pond = null, rule = null;
+    (Array.isArray(lab.ponds) ? lab.ponds : []).forEach(function (p) {
+      (p && Array.isArray(p.rules) ? p.rules : []).forEach(function (r) { if (r && r.id === 'nhl_n2_tie_mass_over') { pond = p; rule = r; } });
+    });
+    if (!pond || !rule || !pond.bar) throw new Error('N2 not in ponds');
+    var b = pond.bar;
+    var need = [b.sampleN, b.meanClvPts, b.beatClosePct, b.distinctDays, rule.nClose, rule.daysWithClose, rule.clvMean];
+    for (var i = 0; i < need.length; i++) { if (!has(need[i]) || isNaN(Number(need[i]))) throw new Error('missing field'); }
+    var name = String(rule.name || 'N2').replace(' - ', ' \u00b7 ');
+    var beat = has(rule.beatCloseMovedPct) ? (Number(rule.beatCloseMovedPct).toFixed(1) + '%') : 'not read yet';
+    var clvTxt = sign(rule.clvMean) + '. Needs +' + Number(b.meanClvPts).toFixed(1);
+    set('name', name);
+    set('picks', 'Picks: ' + rule.nClose + ' of ' + b.sampleN);
+    set('beat', 'Beat rate: ' + beat);
+    set('days', 'Days: ' + rule.daysWithClose + ' of ' + b.distinctDays);
+    set('clv', 'Vs close: ' + clvTxt);
+    var flags = [rule.sampleFlag, rule.beatCloseFlag, rule.daysFlag, rule.meanClvFlag];
+    var cleared = String(rule.waterLevel || '') === 'PASS';
+    var anyCleared = false;
+    (Array.isArray(lab.ponds) ? lab.ponds : []).forEach(function (p) { (p && Array.isArray(p.rules) ? p.rules : []).forEach(function (r) { if (r && String(r.waterLevel || '') === 'PASS') anyCleared = true; }); });
+    set('verdict', cleared ? 'Cleared.' : (anyCleared ? 'Not cleared.' : 'Not cleared. Nobody has, yet.'));
+    set('title', name + ' \u00b7 against the bar');
+    set('r-sample', 'Picks: ' + rule.nClose + ' of ' + b.sampleN);
+    set('r-beat', 'Beat rate: ' + beat + ' (needs ' + b.beatClosePct + '%)');
+    set('r-days', 'Days: ' + rule.daysWithClose + ' of ' + b.distinctDays);
+    set('r-clv', 'Vs close: ' + clvTxt);
+    ['sample', 'beat', 'days', 'clv'].forEach(function (k, j) {
+      var li = document.querySelector('[data-fg-row="' + k + '"]');
+      if (li && String(flags[j]) === 'PASS') li.className = 'fg-pass';
+    });
+    set('note', (cleared ? 'Cleared.' : (anyCleared ? 'Not cleared.' : 'Not cleared. Nobody has, yet.')) + ' From lab.json, ' + String(lab.generatedUtc || '').replace('T', ' ').replace('Z', ' UTC') + '.');
+    document.getElementById('fg-bar').hidden = false;
+    var same = true;
+    for (var k = 0; k < 4; k++) { if (String(flags[k]) !== ART[k]) same = false; }
+    if (same && !anyCleared) document.querySelector('.fg-standard').classList.remove('fg-still');
+    else if (window.console) console.error('[forge-2128] N2 flags ' + flags.join(',') + ' differ from the drawn bar; header held on its still frame');
+  }).catch(function (e) { if (window.console) console.error('[forge-2128] bar plate not shown: ' + e.message); });
+})();
+</script>
 <!-- Cloudflare Web Analytics: production hosts only, so Vercel previews are not counted. -->
 <script>
 (function () {
