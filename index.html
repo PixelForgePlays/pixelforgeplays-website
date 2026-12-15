@@ -307,6 +307,12 @@ details.hiw>summary::after{color:var(--forge-link)!important}
 .fgr-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .fgr-x{position:absolute;right:0;bottom:6px;display:inline-block;line-height:20px;padding:0 2px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:#B794FF;text-decoration:none}
 .fgr-x:hover{text-decoration:underline;text-underline-offset:2px}
+/* Brief 2173: the weekly crowns after the name, the entrant page coin art at the Board's 22 px. The slot is held to the name's line height, so a row with crowns is as tall as one without. */
+.fgr-nm b.fgr-hasc{display:flex;flex-wrap:wrap;align-items:center;column-gap:7px}
+.fgr-nt{min-width:0;overflow-wrap:anywhere}
+.fgr-crowns{display:inline-flex;align-items:center;gap:4px;flex:none;height:19px}
+.fgr-crown{display:inline-flex;line-height:0}
+.fgr-crown svg{display:block;margin:-1.5px 0}
 #home-board .fgr-rows{margin-top:0}
 </style>
 <!-- PFP-FORGE-2170 END home-rows-style -->
@@ -699,6 +705,85 @@ window.PfpForgeRows = (function () {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function isText(x) { return typeof x === 'string' && x.trim() !== ''; }
+  // Brief 2173: the weekly crowns after the name. The rule is the Board's (builders.html fgCrowns, Brief 2105r2):
+  // data/builders/badges.json entrants[id].held[], only crown_clv and crown_beat, at most two; the tooltip is the tip and
+  // the label is "title. tip". CLV first when both are held. The art is the entrant page's own coin (builder.html bzOps
+  // crown_clv and crown_beat, the Trophy case and top strip shapes), copied shape for shape, still, at the Board's 22 px.
+  // No crown: nothing drawn. File missing, slow (4 s) or unreadable: the rows draw without crowns and one console error
+  // says why.
+  var FGC_URL = 'https://pixelforgeplays.github.io/pixel-forge/data/builders/badges.json';
+  var FGC_K = { purple: '#8B3DFF', lav: '#B794FF', ink: '#F4F3F8', surf: '#15131C' };
+  var FGC_COIN = [[0.25, 0], [0.75, 0], [0.75, 0.08], [0.92, 0.08], [0.92, 0.25], [1, 0.25], [1, 0.75], [0.92, 0.75], [0.92, 0.92], [0.75, 0.92], [0.75, 1], [0.25, 1], [0.25, 0.92], [0.08, 0.92], [0.08, 0.75], [0, 0.75], [0, 0.25], [0.08, 0.25], [0.08, 0.08], [0.25, 0.08]];
+  var FGC_ICON = {
+    crown_clv: ['a.a.a', 'a.a.a', 'aaaaa', 'aaaaa'],
+    crown_beat: ['...a...', '..aaa..', '.aaaaa.', '...a...', '...a...', '.......', 'aaaaaaa']
+  };
+  function fgcPts(pct, w, h, x, y) { return pct.map(function (p) { return [x + p[0] * w, y + p[1] * h]; }); }
+  function fgcGrid(ops, rows, u, x, y, cols) {
+    rows.forEach(function (r, j) { for (var i = 0; i < r.length; i++) { var c = cols[r.charAt(i)]; if (c) ops.push({ t: 'r', x: x + i * u, y: y + j * u, w: u, h: u, f: c }); } });
+  }
+  function fgcRims(ops, pct, w, h, rims) { rims.forEach(function (m) { ops.push({ t: 'p', pts: fgcPts(pct, w - 2 * m[1], h - 2 * m[1], m[1], m[1]), f: m[0] }); }); }
+  function fgcOps(kind) {
+    var K = FGC_K, ops = [];
+    fgcRims(ops, FGC_COIN, 92, 92, [[K.purple, 0], [K.surf, 5]]);
+    if (kind === 'crown_clv') fgcGrid(ops, FGC_ICON.crown_clv, 6, 31, 26, { a: K.ink });
+    else fgcGrid(ops, FGC_ICON.crown_beat, 5, 28.5, 22, { a: K.ink });
+    ops.push({ t: 't', x: 46, y: kind === 'crown_clv' ? 66 : 70, s: '#1', z: 9, wt: 700, fam: 'JetBrains Mono', f: K.lav });
+    return { w: 92, h: 92, ops: ops };
+  }
+  function fgcNum(v) { return String(Math.round(v * 100) / 100); }
+  function fgcSvg(kind, size) {
+    var g = fgcOps(kind), s = size / g.w, H = g.h * s, h = '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="' + fgcNum(size) + '" height="' + fgcNum(H) + '" viewBox="0 0 ' + g.w + ' ' + g.h + '">';
+    g.ops.forEach(function (p) {
+      if (p.t === 'p') h += '<polygon points="' + p.pts.map(function (q) { return fgcNum(q[0]) + ',' + fgcNum(q[1]); }).join(' ') + '" fill="' + p.f + '"/>';
+      else if (p.t === 'r') h += '<rect x="' + fgcNum(p.x) + '" y="' + fgcNum(p.y) + '" width="' + p.w + '" height="' + p.h + '" fill="' + p.f + '"' + (p.blink ? ' class="bz-blink"' : '') + '/>';
+      else h += '<text x="' + p.x + '" y="' + p.y + '" text-anchor="middle" font-family="' + p.fam + '" font-weight="' + p.wt + '" font-size="' + p.z + '" fill="' + p.f + '">' + esc(p.s) + '</text>';
+    });
+    return h + '</svg>';
+  }
+  // The crowns an entrant holds now, CLV first, at most two (the Board's slice).
+  function fgcHeld(all, id) {
+    if (!all || !id || !Object.prototype.hasOwnProperty.call(all, id)) return [];
+    var e = all[id];
+    if (!e || typeof e !== 'object' || !Array.isArray(e.held)) return [];
+    var c = [], b = [];
+    e.held.forEach(function (h) { if (h && h.badge === 'crown_clv') c.push(h); else if (h && h.badge === 'crown_beat') b.push(h); });
+    return c.concat(b).slice(0, 2);
+  }
+  // badges.json is read once per page, as soon as this script runs (in parallel with lab.json). FGC: undefined while it
+  // loads, null when it could not be read, else the entrants map.
+  var FGC;
+  var FGC_P = (function () {
+    try {
+      if (typeof fetch !== 'function' || typeof Promise !== 'function') throw new Error('no fetch in this browser');
+      var to = new Promise(function (ok, no) { setTimeout(function () { no(new Error('badges.json slow (4 s)')); }, 4000); });
+      return Promise.race([fetch(FGC_URL, { cache: 'no-store' }), to]).then(function (r) {
+        if (!r.ok) throw new Error('badges.json HTTP ' + r.status);
+        return Promise.race([r.json(), to]);
+      }).then(function (j) {
+        if (!j || typeof j !== 'object' || !j.entrants || typeof j.entrants !== 'object') throw new Error('badges.json has no entrants');
+        FGC = j.entrants;
+      }).catch(function (e) {
+        FGC = null;
+        try { console.error('Brief 2173: no crowns on the top 3: ' + (e && e.message ? e.message : e)); } catch (x) { }
+      });
+    } catch (e) {
+      FGC = null;
+      try { console.error('Brief 2173: no crowns on the top 3: ' + (e && e.message ? e.message : e)); } catch (x) { }
+      return null;
+    }
+  })();
+  function crowns(b) {
+    var held = fgcHeld(FGC, b && b.id ? String(b.id) : '');
+    if (!held.length) return '';
+    return '<span class="fgr-crowns">' + held.map(function (h) {
+      return '<span class="fgr-crown" role="img" title="' + esc(String(h.tip || '')) + '" aria-label="' + esc(String(h.title || '') + '. ' + String(h.tip || '')) + '">' + fgcSvg(h.badge, 22) + '</span>';
+    }).join('') + '</span>';
+  }
+  function nameHtml(r, b) {
+    var c = crowns(b);
+    return c ? '<b class="fgr-hasc"><span class="fgr-nt">' + esc(r.name) + '</span>' + c + '</b>' : '<b>' + esc(r.name) + '</b>';
+  }
   function handleOf(b) { return isText(b.handle) ? b.handle.trim().replace(/^@/, '') : ''; }
   // The name board-mini.js prints for a builders[] row, so a row finds its own entry.
   function nameOf(b) {
@@ -760,7 +845,7 @@ window.PfpForgeRows = (function () {
       '<a class="fgr" href="' + esc(o.boardUrl) + '">' +
         '<span class="fgr-pl">' + r.rank + '</span>' +
         '<span class="fgr-ic" role="img" aria-label="' + (fb ? 'Founding builder' : ICON[ln][1]) + '"><img src="' + esc(o.iconBase + ICON[ln][0]) + '" width="22" height="22" alt="" aria-hidden="true"></span>' +
-        '<span class="fgr-nm"><b>' + esc(r.name) + '</b><small>' + sub + '</small>' +
+        '<span class="fgr-nm">' + nameHtml(r, b) + '<small>' + sub + '</small>' +
           '<span class="fgr-bks" role="img" aria-label="Last ' + bars.length + ' picks: green beat the close, coral lost to it, grey tied">' + bricks(bars) + '</span></span>' +
         '<span class="fgr-v' + (v > 0 ? ' pos' : (v < 0 ? ' neg' : '')) + '">' + esc(B.formatClv(v)) + '<span class="fgr-sr"> ' + esc(note) + '</span></span>' +
       '</a>' + follow + '</div>';
@@ -776,11 +861,13 @@ window.PfpForgeRows = (function () {
     if (!list.length) return false;
     var box = document.createElement('div');
     box.className = 'fgr-rows';
-    box.innerHTML = list.map(function (r, i) { return row(B, data, r, i, list, o); }).join('');
+    function draw() { box.innerHTML = list.map(function (r, i) { return row(B, data, r, i, list, o); }).join(''); }
+    draw();
     old.parentNode.replaceChild(box, old);
+    if (FGC === undefined && FGC_P) FGC_P.then(function () { if (FGC) draw(); });   /* Brief 2173: badges.json came after lab.json */
     return true;
   }
-  return { fill: fill, bars: barsOf, lane: laneOf };
+  return { fill: fill, bars: barsOf, lane: laneOf, crowns: function (id) { return fgcHeld(FGC, id); } };
 })();
 </script>
 <!-- PFP-FORGE-2170 END home-rows-js -->
