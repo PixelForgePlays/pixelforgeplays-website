@@ -280,6 +280,36 @@ details.hiw>summary::after{color:var(--forge-link)!important}
 @media (max-width:640px){.forge .hol-text>.eyebrow{display:none}.forge .hero-sentence{display:none}.forge .hol-art{display:none}}
 </style>
 <!-- PFP-FORGE-2131 END home-style -->
+<!-- PFP-FORGE-2170 BEGIN home-rows-style -->
+<style>
+/* Brief 2170: the forge row, the Board's row look (Brief 2132r3 fg3, the locked preview's .row/.plate) for the top-3 mini-board. Scoped fgr-*. */
+.fgr-rows{display:block}
+.fgr-item{position:relative;min-width:0;border-bottom:1px solid #22202A}
+.fgr{display:flex;align-items:center;gap:10px;padding:12px 0;color:#F4F3F8;text-decoration:none;min-width:0}
+.fgr:hover .fgr-nm b{color:#B794FF}
+.fgr:focus-visible{outline:2px solid #B794FF;outline-offset:2px}
+.fgr-pl{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:24px;box-sizing:border-box;background:#2E2A3A;border-top:2px solid #4A4558;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:#F4F3F8}
+.fgr-ic{display:inline-flex;flex:none;width:22px;height:22px}
+.fgr-ic img{display:block;width:22px;height:22px;image-rendering:pixelated}
+.fgr-nm{flex:1 1 auto;min-width:0}
+.fgr-nm b{display:block;font-family:Archivo,sans-serif;font-size:16px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.fgr-nm small{display:block;margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.45;color:#A3A0B0;overflow-wrap:anywhere}
+.fgr-fnd{color:#F2C14E;letter-spacing:.08em}
+.fgr-bks{display:flex;gap:2px;margin-top:7px}
+.fgr-bk{display:block;flex:none;width:10px;height:10px;box-sizing:border-box}
+.fgr-bk--beat{background:#30E502;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.fgr-bk--lost{background:#FF6B5E;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.fgr-bk--tie{background:#3A3645;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.fgr-bk--none{border:1px solid #22202A}
+.fgr-v{flex:none;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#F4F3F8;white-space:nowrap}
+.fgr-v.pos{color:#30E502}
+.fgr-v.neg{color:#FF6B5E}
+.fgr-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.fgr-x{position:absolute;right:0;bottom:6px;display:inline-block;line-height:20px;padding:0 2px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:#B794FF;text-decoration:none}
+.fgr-x:hover{text-decoration:underline;text-underline-offset:2px}
+#home-board .fgr-rows{margin-top:0}
+</style>
+<!-- PFP-FORGE-2170 END home-rows-style -->
 </head>
 <body class="forge">
   <header class="top">
@@ -652,6 +682,108 @@ details.hiw>summary::after{color:var(--forge-link)!important}
 })();
 </script>
 <!-- The shared mini-board (top 3, counts, tonight). One file for the homepage and the Get graded page. -->
+<!-- PFP-FORGE-2170 BEGIN home-rows-js -->
+<script>
+// Brief 2170: the forge row for the top-3 mini-board, the same row look as the Board (Brief 2132r3 fg3) and the locked
+// preview. Display only: which rows, their order, rank numbers, names, sport, graded counts and averages are board-mini.js
+// rows() as the mini-board printed them (Brief 2061r2: outside entrants only, numbered 1-3). The bricks are the Board's:
+// the entrant's last 10 GRADED fullLog rows in lab.json (soccer rows left out), oldest first, green beat the close, coral
+// lost, grey tie. An entrant the page cannot match to exactly one builders[] row gets ten empty bricks and a console
+// error, never borrowed bricks. Replaces only the .pmb-rows block board-mini.js drew; its status, foot and fail paths stay.
+window.PfpForgeRows = (function () {
+  'use strict';
+  var ICON = { B: ['icon-builder.svg', 'Builder'], C: ['icon-capper.svg', 'Capper'], R: ['icon-retail.svg', 'Retail bettor'] };
+  var DOT = ' \u00b7 ';
+  var X_HANDLE = /^[A-Za-z0-9_]{1,15}$/;
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function isText(x) { return typeof x === 'string' && x.trim() !== ''; }
+  function handleOf(b) { return isText(b.handle) ? b.handle.trim().replace(/^@/, '') : ''; }
+  // The name board-mini.js prints for a builders[] row, so a row finds its own entry.
+  function nameOf(b) {
+    var h = handleOf(b);
+    return isText(b.name) ? b.name.trim() : (isText(b.shortName) ? b.shortName.trim() : (h || String(b.id)));
+  }
+  function entryOf(data, r) {
+    var hits = (Array.isArray(data.builders) ? data.builders : []).filter(function (b) {
+      return !!b && nameOf(b) === r.name && handleOf(b) === r.handle && Number(b.graded) === r.graded;
+    });
+    if (hits.length !== 1) {
+      try { console.error('Brief 2170: forge row for ' + r.name + ' matched ' + hits.length + ' builders[] rows, bricks left empty'); } catch (e) { }
+      return null;
+    }
+    return hits[0];
+  }
+  // The Board's lane (builders.html bdLaneOf): a capper with laneLabel retail is a retail bettor.
+  function laneOf(b, r) {
+    if (!b) return r.type === 'CAPPER' ? 'C' : 'B';
+    if (String(b.entrantType || '') !== 'capper') return 'B';
+    return String(b.laneLabel || '') === 'retail' ? 'R' : 'C';
+  }
+  // The Board's bars (builders.html bdRows), the last 10 of them (fg3Bricks).
+  function barsOf(b) {
+    if (!b) return [];
+    var full = (Array.isArray(b.fullLog) ? b.fullLog : []).filter(function (x) {
+      return !!x && !(typeof x.sport === 'string' && x.sport.indexOf('soccer_') === 0) && String(x.status || '') === 'GRADED';
+    });
+    full.sort(function (x, y) { return String(x.postedUtc || '').localeCompare(String(y.postedUtc || '')); });
+    return full.slice(-10).map(function (x) {
+      var v = String(x.verdict || '').toUpperCase();
+      var has = x.clv !== null && x.clv !== undefined && x.clv !== '';
+      var c = has ? Number(x.clv) : 0;
+      return { clv: c, tie: v === 'TIE' || (v !== 'BEAT' && v !== 'LOST' && !(c > 0 || c < 0)) };
+    });
+  }
+  function bricks(bars) {
+    var html = '';
+    for (var i = bars.length; i < 10; i++) html += '<span class="fgr-bk fgr-bk--none"></span>';
+    bars.forEach(function (x) {
+      var c = Number(x.clv);
+      var tie = x.tie || !(c > 0 || c < 0);
+      html += '<span class="fgr-bk fgr-bk--' + (tie ? 'tie' : (c > 0 ? 'beat' : 'lost')) + '"></span>';
+    });
+    return html;
+  }
+  function row(B, data, r, i, list, o) {
+    var b = entryOf(data, r);
+    var ln = laneOf(b, r);
+    var fb = ln === 'B' && r.founding === true;
+    var bars = barsOf(b);
+    var sub = [r.handle ? '@' + r.handle : '', r.sport, r.picks + ' graded'].filter(Boolean).map(esc).join(esc(DOT));   // the mini-board's own line
+    if (fb) sub = '<span class="fgr-fnd">FOUNDING</span>' + esc(DOT) + sub;
+    var v = r.clvMean;
+    var note = i === 0 ? 'pts vs close' : (list[i - 1].clvMean - v).toFixed(2) + ' behind #' + i;
+    var x = r.handle && X_HANDLE.test(r.handle) ? r.handle : '';
+    var follow = x ? '<a class="fgr-x" href="https://x.com/' + esc(x) + '" target="_blank" rel="noopener noreferrer">Follow<span class="fgr-sr"> @' + esc(x) + '</span> on X</a>' : '';
+    return '<div class="fgr-item' + (x ? ' fgr-hasx' : '') + '">' +
+      '<a class="fgr" href="' + esc(o.boardUrl) + '">' +
+        '<span class="fgr-pl">' + r.rank + '</span>' +
+        '<span class="fgr-ic" role="img" aria-label="' + (fb ? 'Founding builder' : ICON[ln][1]) + '"><img src="' + esc(o.iconBase + ICON[ln][0]) + '" width="22" height="22" alt="" aria-hidden="true"></span>' +
+        '<span class="fgr-nm"><b>' + esc(r.name) + '</b><small>' + sub + '</small>' +
+          '<span class="fgr-bks" role="img" aria-label="Last ' + bars.length + ' picks: green beat the close, coral lost to it, grey tied">' + bricks(bars) + '</span></span>' +
+        '<span class="fgr-v' + (v > 0 ? ' pos' : (v < 0 ? ' neg' : '')) + '">' + esc(B.formatClv(v)) + '<span class="fgr-sr"> ' + esc(note) + '</span></span>' +
+      '</a>' + follow + '</div>';
+  }
+  // el: the mini-board mount after B.mount resolved with data. Swaps its .pmb-rows block for forge rows.
+  function fill(el, B, data, opts) {
+    var o = opts || {};
+    o.boardUrl = o.boardUrl || B.BOARD_URL;
+    o.iconBase = o.iconBase || '/pixel-forge/assets/forge/';
+    var old = el ? el.querySelector('.pmb-rows') : null;
+    if (!old || !data) return false;
+    var list = B.rows(data).slice(0, 3);
+    if (!list.length) return false;
+    var box = document.createElement('div');
+    box.className = 'fgr-rows';
+    box.innerHTML = list.map(function (r, i) { return row(B, data, r, i, list, o); }).join('');
+    old.parentNode.replaceChild(box, old);
+    return true;
+  }
+  return { fill: fill, bars: barsOf, lane: laneOf };
+})();
+</script>
+<!-- PFP-FORGE-2170 END home-rows-js -->
 <script src="https://pixelforgeplays.github.io/pfp-tools/board-mini.js" defer></script>
 <script>
 // Mounts the board once the shared script is in (deferred scripts run before DOMContentLoaded).
@@ -672,7 +804,12 @@ details.hiw>summary::after{color:var(--forge-link)!important}
   function go() {
     var B = window.PfpMiniBoard;
     if (!B || typeof fetch !== 'function') return fail();
-    B.mount(document.getElementById('home-board')).then(function (data) { tonightCard(B, data); });
+    // Brief 2170: the rows are redrawn as forge rows, the Board's row look; the order, ranks, numbers and foot are board-mini.js's.
+    B.mount(document.getElementById('home-board')).then(function (data) {
+      if (data && window.PfpForgeRows) window.PfpForgeRows.fill(document.getElementById('home-board'), B, data, { iconBase: '/pixel-forge/assets/forge/' });
+      else if (data && window.console) console.error('Brief 2170: no forge rows script, the mini-board keeps its card rows');
+      tonightCard(B, data);
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
   else go();
