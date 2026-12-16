@@ -1278,7 +1278,14 @@ window.PfpForgeRows = (function () {
     line.innerHTML = 'Last night &middot; ' + n + ' graded picks &middot; <a href="https://pixelforgeplays.github.io/pixel-forge/builders.html">see them &rarr;</a>';
     var anim = true;
     try { if (window.sessionStorage.getItem('pfp-gw-laid') === res.day) anim = false; else window.sessionStorage.setItem('pfp-gw-laid', res.day); } catch (e) { anim = false; }
-    if (anim) root.classList.add('gw-anim');
+    if (anim) {
+      // Settle: when the drop is over, take the animation off so every brick sits at its laid spot. iPhone Safari can
+      // leave some bricks frozen one step short of the end (rows overlapped on phones); this makes the end state certain.
+      root.classList.add('gw-anim');
+      var settle = function () { root.classList.remove('gw-anim'); document.removeEventListener('visibilitychange', settle); };
+      setTimeout(settle, Math.ceil((0.2 + (n - 1) * 0.03 + 0.9) * 1000) + 250);
+      document.addEventListener('visibilitychange', settle);
+    }
   }
   function go() {
     var B = window.PfpMiniBoard;
