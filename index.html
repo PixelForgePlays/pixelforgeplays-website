@@ -360,6 +360,10 @@ details.hiw>summary::after{color:var(--forge-link)!important}
       <!-- PFP-LEDGE-2113 BEGIN ldg-div -->
       <div class="ldg" aria-hidden="true"></div><script>(function(){var d=document.documentElement;try{if(window.sessionStorage.getItem('pfp-ledge-laid')){d.classList.add('ldg-laid')}else{window.sessionStorage.setItem('pfp-ledge-laid','1')}}catch(e){d.classList.add('ldg-laid')}})();</script>
       <!-- PFP-LEDGE-2113 END ldg-div -->
+      <!-- PFP-GRADED-WALL BEGIN gw-div -->
+      <style>/* The graded wall ledge: last night's real graded Board picks as bricks, in result colors. Shown only when the data loads; otherwise the plain ledge above stays. Never sample data. */.gw{display:none;margin:12px 0 0;max-width:720px}.gw-on .ldg{display:none}.gw-on .gw{display:block}.gw-wall{position:relative;width:100%;overflow:hidden}.gw-wall i{position:absolute;display:block}.gw-wall i::after{content:'';position:absolute;inset:0;opacity:0}.gw-anim .gw-wall i{animation:gw-drop .36s steps(6,end) both}.gw-anim .gw-wall i::after{animation:gw-cool .9s linear both;animation-delay:inherit}@keyframes gw-drop{0%{transform:translateY(-30px);opacity:0}15%{opacity:1}100%{transform:translateY(0);opacity:1}}@keyframes gw-cool{0%,28%{opacity:1;background:#FFF4D6}45%{opacity:.9;background:#FF8C2B}100%{opacity:0}}.gw-meta{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#A3A0B0}.gw-meta p{margin:0}.gw-meta a{color:#B794FF;text-decoration:none}.gw-meta a:hover{text-decoration:underline}.gw-key{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.gw-key i{display:inline-block;width:10px;height:6px}@media (prefers-reduced-motion:reduce){.gw-anim .gw-wall i,.gw-anim .gw-wall i::after{animation:none}}</style>
+      <div class="gw" id="gw" aria-label="Last night's graded picks as bricks"><div class="gw-wall" id="gw-wall" role="img"></div><div class="gw-meta"><p id="gw-line"></p><span class="gw-key" aria-hidden="true"><i style="background:#E9DDFF"></i>Beat 2+<i style="background:#B794FF"></i>Beat<i style="background:#5A5468"></i>Tie<i style="background:#3B2470"></i>Lost<i style="background:#1E1730;outline:1px solid #3A3645"></i>Lost 2+</span></div></div>
+      <!-- PFP-GRADED-WALL END gw-div -->
       <!-- PFP-NEWYEAR-2027 BEGIN nyf-js -->
 <script>
 /* Brief 2113: New Year 2027 site theme, Brick Fireworks. Mounted only inside the window below, by the page's own clock,
@@ -1210,5 +1214,82 @@ window.PfpForgeRows = (function () {
 })();
 </script>
 <!-- End Cloudflare Web Analytics -->
+<!-- PFP-GRADED-WALL BEGIN gw-js -->
+<script>
+(function () {
+  // The graded wall ledge. Every brick is one graded pick from the Board (lab.json builders, plus the Props Board) whose
+  // game started on the most recent US Eastern night before today that has any graded pick. Read only from the public
+  // files the Board itself prints. If anything fails, nothing is drawn and the plain ledge stays.
+  var HEAT = ['#E9DDFF', '#B794FF', '#5A5468', '#3B2470', '#1E1730'];
+  var fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
+  function etDay(ms) { return fmt.format(new Date(ms)); }
+  function heat(verdict, clv) {
+    if (verdict === 'TIE') return 2;
+    if (verdict === 'BEAT') return clv >= 2 ? 0 : 1;
+    if (verdict === 'LOST') return clv <= -2 ? 4 : 3;
+    return -1;
+  }
+  function collect(lab, props) {
+    var out = [];
+    (lab && lab.builders || []).forEach(function (b) {
+      (b.fullLog || []).forEach(function (p) {
+        var t = Date.parse(p.puckDropUtc || '');
+        if (p.status === 'GRADED' && isFinite(t)) out.push({ t: t, h: heat(p.verdict, +p.clv) });
+      });
+    });
+    (props && props.entrants || []).forEach(function (e) {
+      (e.rows || []).forEach(function (r) {
+        var t = Date.parse(r.startUtc || '');
+        if (r.status === 'GRADED' && isFinite(t)) out.push({ t: t, h: heat(r.verdict, +r.clv) });
+      });
+    });
+    out = out.filter(function (x) { return x.h >= 0; });
+    var today = etDay(Date.now()), best = '';
+    out.forEach(function (x) { var d = etDay(x.t); x.d = d; if (d < today && d > best) best = d; });
+    if (!best) return null;
+    var night = out.filter(function (x) { return x.d === best; }).sort(function (a, b) { return a.t - b.t; });
+    return { day: best, picks: night };
+  }
+  function draw(res) {
+    var root = document.getElementById('gw'), wall = document.getElementById('gw-wall'), line = document.getElementById('gw-line');
+    if (!root || !wall || !line || !res || !res.picks.length) return;
+    var d = document.documentElement;
+    d.classList.add('gw-on');
+    var n = res.picks.length, width = Math.min(wall.clientWidth || root.clientWidth || 320, 720);
+    var sizes = [[18, 9, 20, 11], [14, 7, 16, 9], [12, 6, 14, 8], [10, 5, 12, 7]], sz = sizes[sizes.length - 1];
+    for (var i = 0; i < sizes.length; i++) { if (Math.floor(width / sizes[i][2]) * 6 >= n) { sz = sizes[i]; break; } }
+    var bw = sz[0], bh = sz[1], pitch = sz[2], cp = sz[3], per = Math.max(1, Math.floor(width / pitch));
+    var courses = Math.ceil(n / per), html = '', k = 0;
+    for (var c = 0; c < courses; c++) {
+      var y = (courses - 1 - c) * cp, off = c % 2 ? -Math.floor(pitch / 2) : 0;
+      for (var j = 0; k < n; j++) {
+        var x = off + j * pitch, w = bw;
+        if (x < 0) { w = bw + x; x = 0; }
+        if (x + w > width) break;
+        if (w < 4) continue;
+        html += '<i style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + bh + 'px;background:' + HEAT[res.picks[k].h] + ';animation-delay:' + (0.2 + k * 0.03).toFixed(2) + 's"></i>';
+        k++;
+      }
+    }
+    wall.style.height = (courses * cp - (cp - bh)) + 'px';
+    wall.innerHTML = html;
+    var cnt = [0, 0, 0, 0, 0]; res.picks.forEach(function (p) { cnt[p.h]++; });
+    wall.setAttribute('aria-label', n + ' graded picks last night: ' + (cnt[0] + cnt[1]) + ' beat the close, ' + cnt[2] + ' tied, ' + (cnt[3] + cnt[4]) + ' lost to it');
+    line.innerHTML = 'Last night &middot; ' + n + ' graded picks &middot; <a href="https://pixelforgeplays.github.io/pixel-forge/builders.html">see them &rarr;</a>';
+    var anim = true;
+    try { if (window.sessionStorage.getItem('pfp-gw-laid') === res.day) anim = false; else window.sessionStorage.setItem('pfp-gw-laid', res.day); } catch (e) { anim = false; }
+    if (anim) root.classList.add('gw-anim');
+  }
+  function go() {
+    var B = window.PfpMiniBoard;
+    var labP = (B && typeof B.load === 'function') ? B.load() : fetch('https://pixelforgeplays.github.io/pixel-forge/data/lab.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; });
+    var propsP = fetch('https://pixelforgeplays.github.io/pixel-forge/data/builders/props-board.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    Promise.all([labP, propsP]).then(function (v) { if (v[0]) draw(collect(v[0], v[1])); }).catch(function () { });
+  }
+  if (typeof fetch !== 'function' || typeof Promise !== 'function') return;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
+<!-- PFP-GRADED-WALL END gw-js -->
 </body>
 </html>
