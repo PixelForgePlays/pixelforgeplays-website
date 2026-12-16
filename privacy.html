@@ -72,6 +72,18 @@
 <!-- Cloudflare Web Analytics: production hosts only, so Vercel previews are not counted. -->
 <script>
 (function () {
+  var skip = navigator.webdriver === true || /HeadlessChrome/.test(navigator.userAgent);
+  try {
+    var q = location.search.replace(/^\?/, '').split('&'), keep = [], flag = null, i;
+    for (i = 0; i < q.length; i++) {
+      if (q[i].indexOf('pfp_internal=') === 0) { flag = q[i].slice(13); } else if (q[i] !== '') { keep.push(q[i]); }
+    }
+    if (flag === '1') { localStorage.setItem('pfp_internal', '1'); }
+    if (flag === '0') { localStorage.removeItem('pfp_internal'); }
+    if (flag !== null) { history.replaceState(history.state, '', location.pathname + (keep.length ? '?' + keep.join('&') : '') + location.hash); }
+    if (localStorage.getItem('pfp_internal') === '1') { skip = true; }
+  } catch (e) {}
+  if (skip) { return; }
   var host = location.hostname;
   if (host !== 'www.pixelforgeplays.com' && host !== 'pixelforgeplays.com') return;
   var s = document.createElement('script');
