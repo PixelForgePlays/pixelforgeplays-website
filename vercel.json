@@ -13,6 +13,8 @@
     { "source": "/get-graded/", "destination": "/pfp-tools/get-graded/", "statusCode": 308 },
     { "source": "/discord", "destination": "https://discord.gg/MXnsWJQVCA", "statusCode": 307 },
     { "source": "/how-this-started", "destination": "/pixel-forge/how-this-started.html", "statusCode": 308 },
+    { "source": "/survivor-rules", "destination": "/pixel-forge/survivor-rules.html", "statusCode": 307 },
+    { "source": "/survivor", "destination": "/pixel-forge/survivor-rules.html", "statusCode": 307 },
     { "source": "/standard", "destination": "/standard.html", "statusCode": 307 },
     { "source": "/privacy", "destination": "/privacy.html", "statusCode": 307 },
     { "source": "/b/([Kk][Rr]/?)", "destination": "/pixel-forge/b/kr.html", "statusCode": 308 },
