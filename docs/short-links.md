@@ -29,3 +29,7 @@ All `/b/` links are 308 (permanent), like the other page short links, so search 
 ## Since Brief 1461 (same-domain targets)
 
 Every short link now lands on www.pixelforgeplays.com, not github.io. vercel.json rewrites `/pixel-forge/*` and `/pfp-tools/*` to the same paths on pixelforgeplays.github.io (a proxy, the address bar stays on www), and each short link is a same-domain redirect onto that mirror, e.g. `/b/kr` -> `/pixel-forge/b/kr.html`. Wherever this page says `https://pixelforgeplays.github.io/pixel-forge/...`, the live target is now `https://www.pixelforgeplays.com/pixel-forge/...`. `/sitemap.xml` is built per request by `api/sitemap.js` from the published builders.lock.json.
+
+## Survivor (Brief 2206r3, Dec 17 2026)
+
+`/survivor-rules` and `/survivor` both go to `/pixel-forge/survivor-rules.html` (307, temporary). `/survivor` is temporary on purpose: when the Survivor page (Brief 2203r2) lands, repoint `/survivor` to `/pixel-forge/survivor.html` and leave `/survivor-rules` on the rules page.

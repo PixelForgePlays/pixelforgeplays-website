@@ -25,6 +25,7 @@ const STATIC_PATHS = [
   '/pixel-forge/builders.html',
   '/pixel-forge/dashboard.html',
   '/pixel-forge/how-this-started.html',
+  '/pixel-forge/survivor-rules.html',
   '/pfp-tools/',
   '/pfp-tools/get-graded/',
   '/pfp-tools/race/',
