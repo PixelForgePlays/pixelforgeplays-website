@@ -1,6 +1,7 @@
 {
   "redirects": [
     { "source": "/builders", "destination": "/pixel-forge/builders.html", "statusCode": 301 },
+    { "source": "/board", "destination": "/pixel-forge/builders.html", "permanent": true },
     { "source": "/tonight", "destination": "/pixel-forge/tonight.html", "statusCode": 308 },
     { "source": "/build", "destination": "/pfp-tools/build/", "statusCode": 308 },
     { "source": "/shop", "destination": "https://pixel-forge-plays-llc-shop.fourthwall.com/", "permanent": false },
