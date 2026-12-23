@@ -330,6 +330,7 @@ details.hiw>summary::after{color:var(--forge-link)!important}
         <a href="/pixel-forge/dashboard.html">Lab</a>
         <a href="/pixel-forge/tonight.html"><svg class="moon" viewBox="0 0 16 16" width="13" height="13" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="1" width="1" height="1" fill="#8B3DFF"/><rect x="4" y="2" width="3" height="1" fill="#8B3DFF"/><rect x="3" y="3" width="3" height="1" fill="#8B3DFF"/><rect x="2" y="4" width="3" height="1" fill="#8B3DFF"/><rect x="1" y="5" width="4" height="1" fill="#8B3DFF"/><rect x="1" y="6" width="4" height="1" fill="#8B3DFF"/><rect x="1" y="7" width="4" height="1" fill="#8B3DFF"/><rect x="1" y="8" width="4" height="1" fill="#8B3DFF"/><rect x="1" y="9" width="5" height="1" fill="#8B3DFF"/><rect x="1" y="10" width="5" height="1" fill="#8B3DFF"/><rect x="1" y="11" width="7" height="1" fill="#8B3DFF"/><rect x="2" y="12" width="11" height="1" fill="#8B3DFF"/><rect x="3" y="13" width="9" height="1" fill="#8B3DFF"/><rect x="4" y="14" width="7" height="1" fill="#8B3DFF"/><rect x="12" y="2" width="1" height="1" fill="#30E502"/><rect x="15" y="6" width="1" height="1" fill="#30E502"/><rect x="11" y="8" width="1" height="1" fill="#30E502"/></svg>Tonight</a>
         <a href="/pixel-forge/builders.html">The Board</a>
+        <a href="/pixel-forge/survivor.html">Survivor</a>
         <a href="/pfp-tools/rules/">Rules</a>
         <a href="/pfp-tools/">Tools</a>
         <a href="https://www.pixelforgeplays.com/notes">Notes</a>
@@ -500,6 +501,9 @@ details.hiw>summary::after{color:var(--forge-link)!important}
         </noscript>
       </div>
       <p class="std-line">Checking a capper? <a href="/pfp-tools/check-a-capper/">How to check a capper</a>.</p>
+      <p class="std-line" id="sv-line"><a href="/pixel-forge/survivor.html">Survivor</a> <span id="sv-when" data-sv-start="2027-01-04T07:00:00Z">runs from Monday, January 4.</span> Beat the close or get bricked.</p>
+      <script>/* Brief 2327: Survivor opens Mon Jan 4 2027, 12:00 AM MST = 07:00 UTC (the contest start in data/contests/survivor.json). The words in the page are true on any day (a reader with scripts off sees them as written); with scripts on, the line reads "starts Monday, January 4." before that moment and "is on." from it, with no new edit. */
+      (function () { var s = document.getElementById("sv-when"); if (!s) return; var t = Date.parse(s.getAttribute("data-sv-start")); if (t !== t) return; s.textContent = (Date.now() >= t) ? "is on." : "starts Monday, January 4."; })();</script>
     </section>
 
     <!-- Tonight in the lab: a full-width band under the board. The heading becomes "N picks pending" from the same lab.json. -->
