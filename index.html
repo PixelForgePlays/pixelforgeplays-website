@@ -364,7 +364,7 @@ details.hiw>summary::after{color:var(--forge-link)!important}
       <div class="ldg" aria-hidden="true"></div><script>(function(){var d=document.documentElement;try{if(window.sessionStorage.getItem('pfp-ledge-laid')){d.classList.add('ldg-laid')}else{window.sessionStorage.setItem('pfp-ledge-laid','1')}}catch(e){d.classList.add('ldg-laid')}})();</script>
       <!-- PFP-LEDGE-2113 END ldg-div -->
       <!-- PFP-GRADED-WALL BEGIN gw-div -->
-      <style>/* The graded wall ledge: last night's real graded Board picks as bricks, in result colors. Shown only when the data loads; otherwise the plain ledge above stays. Never sample data. */.gw{display:none;margin:12px 0 0;max-width:720px}.gw-on .ldg{display:none}.gw-on .gw{display:block}.gw-wall{position:relative;width:100%;overflow:hidden}.gw-wall i{position:absolute;display:block}.gw-wall i::after{content:'';position:absolute;inset:0;opacity:0}.gw-anim .gw-wall i{animation:gw-drop .36s steps(6,end) both}.gw-anim .gw-wall i::after{animation:gw-cool .9s linear both;animation-delay:inherit}@keyframes gw-drop{0%{transform:translateY(-30px);opacity:0}15%{opacity:1}100%{transform:translateY(0);opacity:1}}@keyframes gw-cool{0%,28%{opacity:1;background:#FFF4D6}45%{opacity:.9;background:#FF8C2B}100%{opacity:0}}.gw-meta{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#A3A0B0}.gw-meta p{margin:0}.gw-meta a{color:#B794FF;text-decoration:none}.gw-meta a:hover{text-decoration:underline}.gw-key{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.gw-key i{display:inline-block;width:10px;height:6px}@media (prefers-reduced-motion:reduce){.gw-anim .gw-wall i,.gw-anim .gw-wall i::after{animation:none}}</style>
+      <style>/* The graded wall ledge: last night's real graded Board picks as bricks, in result colors. Shown only when the data loads; otherwise the plain ledge above stays. Never sample data. Brief 2342: the wall's tallest room (64 px of bricks and the line under them) is held from the first paint, invisible, under the plain ledge, so nothing below moves when the bricks arrive; if they never come, the plain ledge sits in that same room. */.gw{display:block;margin:12px 0 0;max-width:720px}html:not(.gw-on) .gw>*{visibility:hidden}html:not(.gw-on) .gw .gw-wall{height:64px}html:not(.gw-on) #gw-line::before{content:'Last night \B7  000 graded picks \B7  see them \2192'}.gw-on .ldg{display:none}.gw-on .gw{display:block}.gw-wall{position:relative;width:100%;overflow:hidden}.gw-wall i{position:absolute;display:block}.gw-wall i::after{content:'';position:absolute;inset:0;opacity:0}.gw-anim .gw-wall i{animation:gw-lay .36s step-end backwards}.gw-anim .gw-wall i::after{animation:gw-cool .9s linear both;animation-delay:inherit}.gw-anim .gw-wall i.gw-in{animation:none}@keyframes gw-lay{0%{transform:translateY(-30px);opacity:0}1%{transform:translateY(-30px);opacity:1}16.667%{transform:translateY(-24px);opacity:1}33.333%{transform:translateY(-18px);opacity:1}50%{transform:translateY(-12px);opacity:1}66.667%{transform:translateY(-6px);opacity:1}83.333%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:1}}@keyframes gw-cool{0%,28%{opacity:1;background:#FFF4D6}45%{opacity:.9;background:#FF8C2B}100%{opacity:0}}.gw-meta{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#A3A0B0}.gw-meta p{margin:0}.gw-meta a{color:#B794FF;text-decoration:none}.gw-meta a:hover{text-decoration:underline}.gw-key{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.gw-key i{display:inline-block;width:10px;height:6px}@media (prefers-reduced-motion:reduce){.gw-anim .gw-wall i,.gw-anim .gw-wall i::after{animation:none}}</style>
       <div class="gw" id="gw" aria-label="Last night's graded picks as bricks"><div class="gw-wall" id="gw-wall" role="img"></div><div class="gw-meta"><p id="gw-line"></p><span class="gw-key" aria-hidden="true"><i style="background:#E9DDFF"></i>Beat 2+<i style="background:#B794FF"></i>Beat<i style="background:#5A5468"></i>Tie<i style="background:#3B2470"></i>Lost<i style="background:#1E1730;outline:1px solid #3A3645"></i>Lost 2+</span></div></div>
       <!-- PFP-GRADED-WALL END gw-div -->
       <!-- PFP-NEWYEAR-2027 BEGIN nyf-js -->
@@ -1281,11 +1281,15 @@ window.PfpForgeRows = (function () {
     var root = document.getElementById('gw'), wall = document.getElementById('gw-wall'), line = document.getElementById('gw-line');
     if (!root || !wall || !line || !res || !res.picks.length) return;
     var d = document.documentElement;
+    var held = root.getBoundingClientRect().bottom;
     d.classList.add('gw-on');
     var n = res.picks.length, width = Math.min(wall.clientWidth || root.clientWidth || 320, 720);
     var sizes = [[18, 9, 20, 11], [14, 7, 16, 9], [12, 6, 14, 8], [10, 5, 12, 7]], sz = sizes[sizes.length - 1];
     for (var i = 0; i < sizes.length; i++) { if (Math.floor(width / sizes[i][2]) * 6 >= n) { sz = sizes[i]; break; } }
     var bw = sz[0], bh = sz[1], pitch = sz[2], cp = sz[3], per = Math.max(1, Math.floor(width / pitch));
+    // Brief 2342: same drop as pfp-tools gw.js. Bricks are laid one after another, bottom course first, left to right;
+    // the gap is 0.03 s, shortened when needed so the last brick starts by 1.9 s and lands by 2.26 s at any count.
+    var gap = n > 1 ? Math.min(0.03, 1.7 / (n - 1)) : 0;
     var courses = Math.ceil(n / per), html = '', k = 0;
     for (var c = 0; c < courses; c++) {
       var y = (courses - 1 - c) * cp, off = c % 2 ? -Math.floor(pitch / 2) : 0;
@@ -1294,7 +1298,7 @@ window.PfpForgeRows = (function () {
         if (x < 0) { w = bw + x; x = 0; }
         if (x + w > width) break;
         if (w < 4) continue;
-        html += '<i style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + bh + 'px;background:' + HEAT[res.picks[k].h] + ';animation-delay:' + (0.2 + k * 0.03).toFixed(2) + 's"></i>';
+        html += '<i style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + bh + 'px;background:' + HEAT[res.picks[k].h] + ';animation-delay:' + (0.2 + k * gap).toFixed(3) + 's"></i>';
         k++;
       }
     }
@@ -1303,14 +1307,21 @@ window.PfpForgeRows = (function () {
     var cnt = [0, 0, 0, 0, 0]; res.picks.forEach(function (p) { cnt[p.h]++; });
     wall.setAttribute('aria-label', n + ' graded picks last night: ' + (cnt[0] + cnt[1]) + ' beat the close, ' + cnt[2] + ' tied, ' + (cnt[3] + cnt[4]) + ' lost to it');
     line.innerHTML = 'Last night &middot; ' + n + ' graded picks &middot; <a href="/pixel-forge/builders.html">see them &rarr;</a>';
+    // Brief 2342: the plain ledge has gone and the wall is in its held room; pad what is left so nothing below moves.
+    var pad = held - root.getBoundingClientRect().bottom;
+    if (pad > 0) root.style.paddingBottom = pad + 'px';
     var anim = true;
     try { if (window.sessionStorage.getItem('pfp-gw-laid') === res.day) anim = false; else window.sessionStorage.setItem('pfp-gw-laid', res.day); } catch (e) { anim = false; }
     if (anim) {
       // Settle: when the drop is over, take the animation off so every brick sits at its laid spot. iPhone Safari can
       // leave some bricks frozen one step short of the end (rows overlapped on phones); this makes the end state certain.
+      // Each brick drops its own animation the moment its drop ends (it is already at its laid spot, so nothing moves);
+      // the settle stays as the safety net.
       root.classList.add('gw-anim');
-      var settle = function () { root.classList.remove('gw-anim'); document.removeEventListener('visibilitychange', settle); };
-      setTimeout(settle, Math.ceil((0.2 + (n - 1) * 0.03 + 0.9) * 1000) + 250);
+      var laid = function (e) { var t = e.target; if (e.animationName === 'gw-lay' && t && t.parentNode === wall) t.className = 'gw-in'; };
+      wall.addEventListener('animationend', laid);
+      var settle = function () { root.classList.remove('gw-anim'); wall.removeEventListener('animationend', laid); document.removeEventListener('visibilitychange', settle); };
+      setTimeout(settle, Math.ceil((0.2 + (n - 1) * gap + 0.9) * 1000) + 250);
       document.addEventListener('visibilitychange', settle);
     }
   }
