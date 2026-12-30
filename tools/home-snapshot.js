@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /*
  * tools/home-snapshot.js (Brief 2213r3, W4: the homepage no-JS snapshot)
+ * RETIRED Dec 29 2026: it only ran by hand, so the homepage copy went stale. The block is now plain words with no numbers.
  *
  * Writes the marked block inside index.html's #home-board <noscript> with the Board's top 3,
  * taken from the published lab.json and counts.json. Browsers with JavaScript never show it:
